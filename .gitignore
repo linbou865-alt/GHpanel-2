@@ -8,3 +8,5 @@ coverage/
 data/
 tsconfig.tsbuildinfo
 next-env.d.ts
+
+dist/
