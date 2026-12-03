@@ -1,0 +1,425 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* SF Pro variable (weight 1-1000, optical size). Text size pakai Text design,
+   heading besar pakai Display, sama seperti di macOS. */
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ───────────── Design tokens (light = default, dark = .dark) ───────────── */
+:root {
+  --login-backdrop: #141417;
+  --login-glow: #4b5272;
+  --login-glow-secondary: #3f4560;
+
+  --bg-canvas: #e4e4e7;
+  --bg-surface: #ffffff;
+  --bg-primary: #f5f5f7;
+  --bg-elevated: #e6e6eb;
+  --bg-panel: #dedee3;
+  --bg-overlay: rgba(245, 245, 247, 0.96);
+  --bg-glass: rgba(255, 255, 255, 0.55);
+
+  --border-primary: #e4e4e7;
+  --border-secondary: #d4d4d8;
+  --border-tertiary: #a1a1aa;
+  --border-alpha-14: rgba(0, 0, 0, 0.06);
+  --border-alpha-33: rgba(0, 0, 0, 0.14);
+
+  --text-primary: #18181b;
+  --text-secondary: rgba(0, 0, 0, 0.65);
+  --text-tertiary: rgba(0, 0, 0, 0.45);
+
+  --accent-primary: #ff3b3b;
+  --accent-secondary: #ff5c5c;
+  --accent-warning: #d97706;
+  --accent-success: #3f9b45;
+  --accent-brand: #c4e8a8;
+  --accent-brand-text: #6f9f4c;
+
+  --btn-primary-bg: var(--accent-brand);
+  --btn-primary-text: #10140d;
+
+  --fill-subtle: rgba(0, 0, 0, 0.03);
+  --fill: rgba(0, 0, 0, 0.05);
+  --fill-hover: rgba(0, 0, 0, 0.08);
+  --fill-strong: rgba(0, 0, 0, 0.1);
+  --surface-glass: rgba(245, 245, 247, 0.92);
+
+  --pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-primary: #0a0a0a;
+  --bg-elevated: #141414;
+  --bg-panel: #1a1a1a;
+  --bg-overlay: rgba(10, 10, 10, 0.96);
+  --bg-glass: rgba(70, 70, 70, 0.2);
+
+  --border-primary: #1a1a1a;
+  --border-secondary: #1d1f23;
+  --border-tertiary: #1e2024;
+  --border-alpha-14: rgba(255, 255, 255, 0.08);
+  --border-alpha-33: rgba(255, 255, 255, 0.2);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+
+  --accent-primary: #ff4d4d;
+  --accent-secondary: #ff8a8a;
+  --accent-warning: #ffde9e;
+  --accent-success: #8fd39a;
+  --accent-brand: #dcf4ca;
+  --accent-brand-text: #dcf4ca;
+
+  --btn-primary-bg: var(--accent-brand);
+  --btn-primary-text: #10140d;
+
+  --fill-subtle: rgba(255, 255, 255, 0.04);
+  --fill: rgba(255, 255, 255, 0.07);
+  --fill-hover: rgba(255, 255, 255, 0.1);
+  --fill-strong: rgba(255, 255, 255, 0.14);
+  --surface-glass: rgba(22, 22, 24, 0.9);
+
+  --pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --font-sans: "SF Pro", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-glass: var(--bg-glass);
+
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+  --color-border-alpha-14: var(--border-alpha-14);
+  --color-border-alpha-33: var(--border-alpha-33);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-success: var(--accent-success);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-text: var(--accent-brand-text);
+
+  --color-btn-primary-bg: var(--btn-primary-bg);
+  --color-btn-primary-text: var(--btn-primary-text);
+
+  --color-fill-subtle: var(--fill-subtle);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-fill-strong: var(--fill-strong);
+  --color-surface-glass: var(--surface-glass);
+
+  --color-login-backdrop: var(--login-backdrop);
+  --color-login-glow: var(--login-glow);
+  --color-login-glow-secondary: var(--login-glow-secondary);
+
+  --radius-control: 8px;
+  --radius-item: 12px;
+  --radius-panel: 20px;
+
+  --text-caption: 12px;
+  --text-body: 13px;
+  --text-label: 14px;
+  --text-title: 15px;
+  --text-heading: 18px;
+
+  --shadow-pop: var(--pop-shadow);
+
+  /* Skala zinc lama dipetakan ke netral desktop, jadi semua class zinc-*
+     yang masih ada ikut berganti tampilan tanpa diedit satu-satu. */
+  --color-zinc-50: #f5f5f7;
+  --color-zinc-100: #ececf0;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #1f1f23;
+  --color-zinc-900: #141414;
+  --color-zinc-950: #0a0a0a;
+}
+
+/* ───────────── Base ───────────── */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-synthesis: none; /* tanpa bold/italic palsu */
+}
+
+body {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: var(--accent-brand);
+  color: #10140d;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px var(--bg-primary) inset;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--fill-strong);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-alpha-33);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fill-strong) transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* ───────────── Surface ───────────── */
+.glass {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  backdrop-filter: blur(40px) saturate(150%);
+}
+
+/* tombol kaca gelap, dari apple-glass-pill desktop */
+.glass-pill {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  color: #fff;
+  transition: background 150ms ease;
+}
+.glass-pill:hover {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* ───────────── Animasi ───────────── */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+.page-transition {
+  animation: page-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+
+@keyframes app-shell-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.app-shell-enter > * {
+  animation: app-shell-enter 200ms ease-out;
+}
+
+@keyframes list-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* kartu masuk bergantian; atur --i di style elemen */
+.stagger-in {
+  animation: list-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.backdrop-in {
+  animation: backdrop-in 200ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.dialog-in {
+  animation: dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-in {
+  animation: toast-in 260ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+@keyframes skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--border-alpha-14);
+  animation: skeleton-breathe 2.4s ease-in-out infinite;
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-alpha-14) 35%,
+    var(--border-alpha-33) 50%,
+    var(--border-alpha-14) 65%,
+    transparent 100%
+  );
+  animation: skeleton-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* tepi pudar untuk daftar yang bisa di-scroll */
+.edge-fog {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14px, black calc(100% - 14px), transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .app-shell-enter > *,
+  .stagger-in,
+  .backdrop-in,
+  .dialog-in,
+  .toast-in,
+  .pulse-dot {
+    animation: none;
+  }
+  .skeleton-shimmer {
+    animation: none;
+    opacity: 0.6;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}

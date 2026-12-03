@@ -1,0 +1,49 @@
+name: Build dist (hosting)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ghpanel/**'
+      - '.github/workflows/build-dist.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ghpanel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ghpanel/package-lock.json
+      - run: npm ci
+      - run: npm run pack
+        env:
+          # Alamat unduh agent yang ditampilkan panel (Pengaturan > Agent Komputer Sendiri)
+          NEXT_PUBLIC_AGENT_URL: https://github.com/${{ github.repository }}/releases/latest/download/agent.mjs
+      - name: Arsip dist
+        run: |
+          tar -czf ghpanel-wispbyte.tar.gz -C dist .
+          (cd dist && zip -qr ../ghpanel-wispbyte.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghpanel-wispbyte
+          path: |
+            ghpanel/ghpanel-wispbyte.tar.gz
+            ghpanel/ghpanel-wispbyte.zip
+            ghpanel/public/agent.mjs
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: dist-${{ github.run_number }}
+          name: Wispbyte build ${{ github.run_number }}
+          make_latest: true
+          files: |
+            ghpanel/ghpanel-wispbyte.tar.gz
+            ghpanel/ghpanel-wispbyte.zip
+            ghpanel/public/agent.mjs
