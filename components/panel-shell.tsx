@@ -57,8 +57,8 @@ export function usePanel(): PanelContextValue {
 }
 
 const navItemBase =
-  'w-full h-9 px-3 rounded-control text-[13px] font-medium flex items-center gap-2.5 transition-[background-color,color,transform] duration-150 active:scale-[0.97]';
-const navActive = 'bg-fill-hover text-text-primary';
+  'w-full h-8 px-2.5 rounded-control text-[13px] font-medium flex items-center gap-2 transition-[background-color,color] duration-100';
+const navActive = 'bg-fill-hover text-text-primary [&>svg]:text-accent-brand-text';
 const navIdle = 'text-text-secondary hover:bg-fill hover:text-text-primary';
 
 export default function PanelShell({
@@ -207,17 +207,17 @@ export default function PanelShell({
         )}
 
         <aside
-          className={`fixed lg:sticky lg:top-0 inset-y-0 left-0 z-50 w-60 shrink-0 lg:h-screen bg-bg-primary border-r border-border-alpha-14 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`fixed lg:sticky lg:top-0 inset-y-0 left-0 z-50 w-60 shrink-0 lg:h-screen bg-bg-canvas border-r border-border-alpha-14 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
-          <div className="h-14 px-5 border-b border-border-alpha-14 flex items-center justify-between">
+          <div className="h-12 px-4 border-b border-border-alpha-14 flex items-center justify-between">
             <Link
               href="/"
               onClick={() => setMobileNavOpen(false)}
-              className="text-[15px] font-bold tracking-tight cursor-pointer flex items-center gap-2"
+              className="text-[13.5px] font-semibold tracking-[-0.01em] cursor-pointer flex items-center gap-2"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-accent-brand-text dark:bg-accent-brand" aria-hidden />
+              <span className="h-4 w-4 rounded-[5px] bg-accent-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]" aria-hidden />
               {PANEL_NAME}
             </Link>
             <button
@@ -230,8 +230,8 @@ export default function PanelShell({
             </button>
           </div>
 
-          <nav className="flex-1 p-3 space-y-6 overflow-y-auto" aria-label="Navigasi utama">
-            <div className="space-y-1">
+          <nav className="flex-1 p-2 space-y-5 overflow-y-auto" aria-label="Navigasi utama">
+            <div className="space-y-0.5">
               <SectionTitle>Navigasi Utama</SectionTitle>
               <Link
                 href="/"
@@ -323,7 +323,7 @@ export default function PanelShell({
         </aside>
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="glass sticky top-0 z-30 h-14 border-b border-border-alpha-14 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-4">
+          <header className="glass sticky top-0 z-30 h-12 border-0 border-b border-border-alpha-14 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <button
                 type="button"

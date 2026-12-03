@@ -323,8 +323,8 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
         </Button>
       </Panel>
 
-      <div className="dark bg-bg-surface text-text-primary ring-1 ring-border-alpha-14 rounded-item overflow-hidden flex flex-col">
-        <div className="px-3 sm:px-4 py-2 bg-bg-elevated border-b border-border-alpha-14 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <div className="dark bg-[#0b0c0d] text-text-primary border border-border-alpha-14 rounded-panel overflow-hidden flex flex-col shadow-[0_1px_0_rgba(255,255,255,0.03)_inset]">
+        <div className="px-3 sm:px-4 h-10 bg-[#0f1011] border-b border-border-alpha-14 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 text-xs font-mono">
             <Badge tone={statusTone} dot pulse={status === 'starting'} className="uppercase tracking-wide">
               {statusLabel(status)}
@@ -377,7 +377,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
           <div
             ref={terminalRef}
             onScroll={handleScroll}
-            className="h-[340px] sm:h-[420px] overflow-y-auto overflow-x-hidden p-3 sm:p-4 font-mono text-[12px] leading-5 space-y-0.5 text-text-primary bg-bg-surface"
+            className="h-[340px] sm:h-[420px] overflow-y-auto overflow-x-hidden p-3 sm:p-4 font-mono text-[12px] leading-5 space-y-0.5 text-text-primary bg-[#0b0c0d]"
           >
             {!snap ? (
               <div className="space-y-2">
@@ -387,7 +387,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
               </div>
             ) : lines.length === 0 ? (
               <div className="font-mono whitespace-pre-wrap break-words min-h-5 text-text-tertiary">
-                <span className="text-amber-400/90 select-none font-medium">[{isAgent ? 'Agent Daemon' : 'GitHub Daemon'}]: </span>
+                <span className="text-accent-brand-text select-none font-medium">[{isAgent ? 'Agent Daemon' : 'GitHub Daemon'}]: </span>
                 <span>
                   {snap.note ??
                     (status === 'running'
@@ -429,7 +429,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
             autoComplete="off"
             spellCheck={false}
             aria-label="Input a command"
-            icon={<ChevronsRight className={`w-3.5 h-3.5 ${canType ? 'text-emerald-500' : 'text-text-tertiary'}`} />}
+            icon={<ChevronsRight className={`w-3.5 h-3.5 ${canType ? 'text-accent-brand-text' : 'text-text-tertiary'}`} />}
             placeholder={
               !isAgent
                 ? 'stdin tidak tersedia di GitHub Actions. Aktifkan Komputer Sendiri di Pengaturan.'
@@ -438,7 +438,7 @@ export default function ServerConsoleTab({ server }: { server: ServerView }) {
                 : 'Start server dulu untuk mengirim input'
             }
             className="font-mono text-xs"
-            wrapperClassName="h-10 rounded-none border-0 border-t border-border-alpha-14 !bg-bg-primary focus-within:!bg-bg-primary px-3.5"
+            wrapperClassName="h-10 rounded-none border-0 border-t border-border-alpha-14 !bg-[#0f1011] focus-within:!bg-[#0f1011] focus-within:!ring-0 focus-within:!border-transparent px-3.5"
           />
         </form>
       </div>

@@ -32,31 +32,23 @@ export default function LoginForm({
   const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/';
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-login-backdrop text-white flex flex-col justify-between px-4 py-8">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-login-glow opacity-50 blur-[120px]" />
-        <div className="absolute -bottom-48 -right-24 h-[460px] w-[460px] rounded-full bg-login-glow-secondary opacity-40 blur-[120px]" />
-      </div>
+    <div className="login-linear min-h-screen text-[#f7f8f8] flex flex-col items-center justify-center px-4 py-10">
+      <main className="page-transition w-full max-w-[340px] flex flex-col items-center text-center">
+        <div
+          aria-hidden
+          className="h-10 w-10 rounded-[10px] bg-accent-brand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_20px_rgba(94,106,210,0.35)]"
+        >
+          <span className="h-3 w-3 rounded-[3px] bg-white/95 rotate-45" />
+        </div>
 
-      <header className="relative max-w-sm w-full mx-auto pt-4 flex items-center justify-between app-shell-enter">
-        <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
-          <span className="h-2.5 w-2.5 rounded-full bg-accent-brand" aria-hidden />
-          {PANEL_NAME}
-        </span>
-        <span className="text-xs font-mono text-white/45">github · actions</span>
-      </header>
+        <h1 className="mt-6 text-[22px] font-semibold tracking-[-0.03em] text-[#f7f8f8]">Masuk ke {PANEL_NAME}</h1>
+        <p className="mt-2 text-[13px] leading-relaxed text-[#8a8f98]">
+          Pakai akun GitHub kamu. Repo dan Actions di akun itu jadi server-mu.
+        </p>
 
-      <main className="page-transition relative max-w-sm w-full mx-auto my-auto py-12">
-        <div className="glass dark rounded-panel p-6 shadow-pop">
-          <div className="mb-6">
-            <h1 className="text-[22px] font-semibold tracking-tight text-text-primary">Masuk ke panel</h1>
-            <p className="text-[13px] text-text-secondary mt-1.5 leading-relaxed">
-              Pakai akun GitHub kamu. Repo dan Actions di akun itu jadi server-mu.
-            </p>
-          </div>
-
+        <div className="dark mt-7 w-full space-y-3 text-left">
           {!configured && (
-            <div className="mb-4 rounded-item bg-amber-500/10 px-3 py-2.5 text-xs leading-relaxed text-accent-warning">
+            <div className="rounded-item border border-accent-warning/25 bg-accent-warning/10 px-3 py-2.5 text-xs leading-relaxed text-accent-warning">
               Isi <span className="font-mono">GITHUB_CLIENT_ID</span>, <span className="font-mono">GITHUB_CLIENT_SECRET</span>{' '}
               dan <span className="font-mono">SESSION_SECRET</span> (min 16 karakter) di environment, lalu jalankan ulang
               panel.
@@ -64,7 +56,7 @@ export default function LoginForm({
           )}
 
           {error && (
-            <div className="mb-4 rounded-item bg-accent-primary/10 px-3 py-2.5 text-xs leading-relaxed text-accent-secondary">
+            <div className="rounded-item border border-accent-primary/25 bg-accent-primary/10 px-3 py-2.5 text-xs leading-relaxed text-accent-secondary">
               {error}
             </div>
           )}
@@ -75,17 +67,16 @@ export default function LoginForm({
             className={buttonClass('primary', 'lg', `w-full ${configured ? '' : 'opacity-50 pointer-events-none'}`)}
           >
             <GithubMark className="w-4 h-4" />
-            Masuk dengan GitHub
+            Lanjut dengan GitHub
           </a>
-
-          <p className="mt-4 text-[11.5px] leading-relaxed text-text-tertiary">
-            Panel minta izin <span className="font-mono">repo</span> dan <span className="font-mono">workflow</span> untuk
-            membuat repo, menulis file, dan menjalankan workflow atas namamu. Token disimpan terenkripsi di server panel.
-          </p>
         </div>
-      </main>
 
-      <footer className="relative max-w-sm w-full mx-auto pb-2 text-[11px] text-white/45 font-mono">Self-hosted Server</footer>
+        <p className="mt-6 text-[11.5px] leading-relaxed text-[#62666d]">
+          Panel minta izin <span className="font-mono text-[#8a8f98]">repo</span> dan{' '}
+          <span className="font-mono text-[#8a8f98]">workflow</span> untuk membuat repo, menulis file, dan menjalankan
+          workflow atas namamu. Token disimpan terenkripsi di server panel.
+        </p>
+      </main>
       <Toaster />
     </div>
   );

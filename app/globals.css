@@ -12,89 +12,90 @@
 }
 
 /* ───────────── Design tokens (light = default, dark = .dark) ───────────── */
+/* Gaya Linear: netral dingin, satu aksen indigo, garis tipis, sudut kecil. */
 :root {
-  --login-backdrop: #141417;
-  --login-glow: #4b5272;
-  --login-glow-secondary: #3f4560;
+  --login-backdrop: #08090a;
+  --login-glow: #5e6ad2;
+  --login-glow-secondary: #3b4390;
 
-  --bg-canvas: #e4e4e7;
+  --bg-canvas: #f4f5f8;
   --bg-surface: #ffffff;
-  --bg-primary: #f5f5f7;
-  --bg-elevated: #e6e6eb;
-  --bg-panel: #dedee3;
-  --bg-overlay: rgba(245, 245, 247, 0.96);
-  --bg-glass: rgba(255, 255, 255, 0.55);
+  --bg-primary: #fbfbfc;
+  --bg-elevated: #f4f5f8;
+  --bg-panel: #eceef2;
+  --bg-overlay: rgba(255, 255, 255, 0.97);
+  --bg-glass: rgba(255, 255, 255, 0.8);
 
-  --border-primary: #e4e4e7;
-  --border-secondary: #d4d4d8;
-  --border-tertiary: #a1a1aa;
-  --border-alpha-14: rgba(0, 0, 0, 0.06);
-  --border-alpha-33: rgba(0, 0, 0, 0.14);
+  --border-primary: #e6e8ec;
+  --border-secondary: #d9dce2;
+  --border-tertiary: #b4b9c3;
+  --border-alpha-14: rgba(8, 9, 10, 0.08);
+  --border-alpha-33: rgba(8, 9, 10, 0.16);
 
-  --text-primary: #18181b;
-  --text-secondary: rgba(0, 0, 0, 0.65);
-  --text-tertiary: rgba(0, 0, 0, 0.45);
+  --text-primary: #1b1c1f;
+  --text-secondary: #5b5f69;
+  --text-tertiary: #8a8f98;
 
-  --accent-primary: #ff3b3b;
-  --accent-secondary: #ff5c5c;
-  --accent-warning: #d97706;
-  --accent-success: #3f9b45;
-  --accent-brand: #c4e8a8;
-  --accent-brand-text: #6f9f4c;
+  --accent-primary: #eb5757;
+  --accent-secondary: #f27f7f;
+  --accent-warning: #c77a1f;
+  --accent-success: #2f9e6b;
+  --accent-brand: #5e6ad2;
+  --accent-brand-text: #5e6ad2;
 
-  --btn-primary-bg: var(--accent-brand);
-  --btn-primary-text: #10140d;
+  --btn-primary-bg: #5e6ad2;
+  --btn-primary-text: #ffffff;
 
-  --fill-subtle: rgba(0, 0, 0, 0.03);
-  --fill: rgba(0, 0, 0, 0.05);
-  --fill-hover: rgba(0, 0, 0, 0.08);
-  --fill-strong: rgba(0, 0, 0, 0.1);
-  --surface-glass: rgba(245, 245, 247, 0.92);
+  --fill-subtle: rgba(8, 9, 10, 0.025);
+  --fill: rgba(8, 9, 10, 0.04);
+  --fill-hover: rgba(8, 9, 10, 0.07);
+  --fill-strong: rgba(8, 9, 10, 0.1);
+  --surface-glass: rgba(255, 255, 255, 0.92);
 
-  --pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+  --pop-shadow: 0 8px 28px rgba(8, 9, 10, 0.12), 0 0 0 1px rgba(8, 9, 10, 0.06);
 }
 
 .dark {
-  --bg-canvas: #000000;
-  --bg-surface: #0a0a0a;
-  --bg-primary: #0a0a0a;
-  --bg-elevated: #141414;
-  --bg-panel: #1a1a1a;
-  --bg-overlay: rgba(10, 10, 10, 0.96);
-  --bg-glass: rgba(70, 70, 70, 0.2);
+  --bg-canvas: #08090a;
+  --bg-surface: #0f1011;
+  --bg-primary: #0f1011;
+  --bg-elevated: #141516;
+  --bg-panel: #191a1c;
+  --bg-overlay: rgba(20, 21, 22, 0.97);
+  --bg-glass: rgba(20, 21, 22, 0.8);
 
-  --border-primary: #1a1a1a;
-  --border-secondary: #1d1f23;
-  --border-tertiary: #1e2024;
-  --border-alpha-14: rgba(255, 255, 255, 0.08);
-  --border-alpha-33: rgba(255, 255, 255, 0.2);
+  --border-primary: #1c1d1f;
+  --border-secondary: #232427;
+  --border-tertiary: #2e3035;
+  --border-alpha-14: rgba(255, 255, 255, 0.07);
+  --border-alpha-33: rgba(255, 255, 255, 0.14);
 
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-tertiary: rgba(255, 255, 255, 0.45);
+  --text-primary: #f7f8f8;
+  --text-secondary: #b4bcd0;
+  --text-tertiary: #7c808a;
 
-  --accent-primary: #ff4d4d;
-  --accent-secondary: #ff8a8a;
-  --accent-warning: #ffde9e;
-  --accent-success: #8fd39a;
-  --accent-brand: #dcf4ca;
-  --accent-brand-text: #dcf4ca;
+  --accent-primary: #eb5757;
+  --accent-secondary: #f58b8b;
+  --accent-warning: #f2c94c;
+  --accent-success: #4cb782;
+  --accent-brand: #5e6ad2;
+  --accent-brand-text: #8b95f0;
 
-  --btn-primary-bg: var(--accent-brand);
-  --btn-primary-text: #10140d;
+  --btn-primary-bg: #5e6ad2;
+  --btn-primary-text: #ffffff;
 
-  --fill-subtle: rgba(255, 255, 255, 0.04);
-  --fill: rgba(255, 255, 255, 0.07);
-  --fill-hover: rgba(255, 255, 255, 0.1);
-  --fill-strong: rgba(255, 255, 255, 0.14);
-  --surface-glass: rgba(22, 22, 24, 0.9);
+  --fill-subtle: rgba(255, 255, 255, 0.025);
+  --fill: rgba(255, 255, 255, 0.045);
+  --fill-hover: rgba(255, 255, 255, 0.08);
+  --fill-strong: rgba(255, 255, 255, 0.12);
+  --surface-glass: rgba(20, 21, 22, 0.92);
 
-  --pop-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --pop-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 @theme inline {
-  --font-sans: "SF Pro", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter Variable", "Inter", "SF Pro", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-bg-canvas: var(--bg-canvas);
   --color-bg-surface: var(--bg-surface);
@@ -134,15 +135,15 @@
   --color-login-glow: var(--login-glow);
   --color-login-glow-secondary: var(--login-glow-secondary);
 
-  --radius-control: 8px;
-  --radius-item: 12px;
-  --radius-panel: 20px;
+  --radius-control: 6px;
+  --radius-item: 8px;
+  --radius-panel: 12px;
 
-  --text-caption: 12px;
+  --text-caption: 11.5px;
   --text-body: 13px;
-  --text-label: 14px;
-  --text-title: 15px;
-  --text-heading: 18px;
+  --text-label: 13px;
+  --text-title: 14px;
+  --text-heading: 17px;
 
   --shadow-pop: var(--pop-shadow);
 
@@ -180,6 +181,14 @@ body {
   font-optical-sizing: auto;
   font-kerning: normal;
   font-synthesis: none; /* tanpa bold/italic palsu */
+  font-feature-settings: "cv01", "cv11", "ss03";
+  letter-spacing: -0.011em;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
 }
 
 body {
@@ -188,8 +197,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent-brand);
-  color: #10140d;
+  background: rgba(94, 106, 210, 0.45);
+  color: inherit;
 }
 
 img {
@@ -233,21 +242,21 @@ input:-webkit-autofill {
 
 /* ───────────── Surface ───────────── */
 .glass {
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(40px) saturate(150%);
-  backdrop-filter: blur(40px) saturate(150%);
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-alpha-14);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
-/* tombol kaca gelap, dari apple-glass-pill desktop */
+/* tombol pill ala Linear: isi tipis + garis */
 .glass-pill {
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.35) 100%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  color: #fff;
-  transition: background 150ms ease;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-alpha-33);
+  color: var(--text-primary);
+  transition: background 120ms ease;
 }
 .glass-pill:hover {
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 100%);
+  background: var(--bg-panel);
 }
 
 /* ───────────── Animasi ───────────── */
@@ -422,4 +431,11 @@ input:-webkit-autofill {
     animation: none;
     display: none;
   }
+}
+
+/* Login ala Linear: gelap polos, satu cahaya tipis di atas */
+.login-linear {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(94, 106, 210, 0.22) 0%, rgba(94, 106, 210, 0) 70%),
+    #08090a;
 }

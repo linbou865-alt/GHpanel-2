@@ -15,28 +15,28 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary/60 focus-visible:ring-offset-1 focus-visible:ring-offset-bg-primary';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand/70 focus-visible:ring-offset-1 focus-visible:ring-offset-bg-primary';
 
 const buttonVariants: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary: 'bg-btn-primary-bg text-btn-primary-text border border-transparent hover:opacity-90',
-  secondary: 'bg-border-alpha-14 text-text-primary border border-transparent hover:bg-border-alpha-33',
-  outline: 'bg-transparent text-text-primary border border-border-alpha-33 hover:bg-border-alpha-14',
-  ghost: 'bg-transparent text-text-secondary border border-transparent hover:text-text-primary hover:bg-border-alpha-14',
-  danger: 'bg-accent-primary text-white border border-transparent hover:opacity-90',
+  primary: 'bg-btn-primary-bg text-btn-primary-text border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:brightness-110',
+  secondary: 'bg-fill text-text-primary border border-border-alpha-14 hover:bg-fill-hover hover:border-border-alpha-33',
+  outline: 'bg-transparent text-text-primary border border-border-alpha-33 hover:bg-fill',
+  ghost: 'bg-transparent text-text-secondary border border-transparent hover:text-text-primary hover:bg-fill-hover',
+  danger: 'bg-accent-primary/90 text-white border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-accent-primary',
   glass: 'glass-pill border border-transparent',
 };
 
 const buttonSizes: Record<NonNullable<ButtonProps['size']>, string> = {
-  sm: 'h-8 px-3 text-[12.5px]',
-  md: 'h-9 px-4 text-[13px]',
-  lg: 'h-11 px-5 text-[14px]',
-  icon: 'h-8 w-8 text-[13px]',
+  sm: 'h-7 px-2.5 text-[12px]',
+  md: 'h-8 px-3 text-[13px]',
+  lg: 'h-10 px-4 text-[13.5px]',
+  icon: 'h-7 w-7 text-[13px]',
 };
 
 export function buttonClass(variant: ButtonProps['variant'] = 'primary', size: ButtonProps['size'] = 'md', extra = ''): string {
   return cn(
-    'inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap select-none',
-    'transition-[background-color,opacity,transform,color] duration-150 active:scale-[0.96]',
+    'inline-flex items-center justify-center gap-1.5 rounded-control font-medium whitespace-nowrap select-none',
+    'transition-[background-color,border-color,filter,color] duration-100 active:brightness-95',
     'disabled:pointer-events-none disabled:opacity-50 [&>svg]:shrink-0',
     focusRing,
     buttonVariants[variant],
@@ -77,7 +77,7 @@ export function ToggleSwitch({
         'group relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full border-0 p-0 select-none outline-none',
         'transition-colors duration-200 ease-out',
         'focus-visible:ring-2 focus-visible:ring-text-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary',
-        checked ? 'bg-accent-brand-text dark:bg-accent-brand' : 'bg-black/10 dark:bg-white/10',
+        checked ? 'bg-accent-brand' : 'bg-black/15 dark:bg-white/12',
         disabled ? 'cursor-not-allowed opacity-40' : checked ? 'hover:opacity-90' : 'hover:bg-black/15 dark:hover:bg-white/15'
       )}
     >
@@ -89,7 +89,7 @@ export function ToggleSwitch({
           !disabled && 'group-active:w-[22px]',
           checked
             ? cn(
-                'left-[18px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)] dark:bg-btn-primary-text',
+                'left-[18px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)]',
                 !disabled && 'group-active:left-[14px]'
               )
             : 'left-[2px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.12)] dark:bg-white/50 dark:shadow-none'
@@ -189,9 +189,9 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   return (
     <div
       className={cn(
-        'group flex items-center gap-2.5 rounded-item border transition-[background-color,border-color] duration-200',
-        size === 'md' ? 'h-10 px-3.5 text-[14px]' : 'h-9 px-3 text-[13px]',
-        hasError ? 'bg-accent-primary/10 border-accent-primary/50' : 'bg-fill border-transparent focus-within:bg-fill-hover',
+        'group flex items-center gap-2 rounded-control border transition-[background-color,border-color,box-shadow] duration-150',
+        size === 'md' ? 'h-9 px-3 text-[13px]' : 'h-8 px-2.5 text-[13px]',
+        hasError ? 'bg-accent-primary/10 border-accent-primary/50' : 'bg-fill-subtle border-border-alpha-14 hover:border-border-alpha-33 focus-within:border-accent-brand/70 focus-within:ring-2 focus-within:ring-accent-brand/20',
         disabled && 'pointer-events-none opacity-50',
         wrapperClassName
       )}
@@ -213,7 +213,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
 
 /* ───────────── Panel ───────────── */
 
-export const panelCard = 'rounded-item bg-fill-subtle border border-border-alpha-14';
+export const panelCard = 'rounded-item bg-bg-elevated/60 border border-border-alpha-14';
 
 export function Panel({
   variant = 'fill',
@@ -223,7 +223,7 @@ export function Panel({
   return (
     <div
       className={cn(
-        variant === 'glass' && 'glass rounded-panel',
+        variant === 'glass' && 'glass rounded-item',
         variant === 'fill' && 'rounded-item bg-fill',
         variant === 'card' && panelCard,
         className
@@ -242,7 +242,7 @@ const badgeTones: Record<BadgeTone, string> = {
   success: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
   danger: 'bg-accent-primary/12 text-accent-primary',
   warning: 'bg-amber-500/14 text-amber-600 dark:text-amber-400',
-  brand: 'bg-accent-brand/60 text-btn-primary-text dark:bg-accent-brand/15 dark:text-accent-brand',
+  brand: 'bg-accent-brand/12 text-accent-brand-text',
 };
 
 export function Badge({
@@ -261,7 +261,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2 py-[3px] text-[11px] font-medium leading-none',
+        'inline-flex items-center gap-1.5 rounded-[6px] border border-border-alpha-14 px-1.5 py-[3px] text-[11px] font-medium leading-none',
         badgeTones[tone],
         className
       )}
@@ -315,7 +315,7 @@ export function Dialog({
   return createPortal(
     <div className="fixed inset-0 flex items-center justify-center p-4" style={{ zIndex }}>
       <div
-        className="backdrop-in absolute inset-0 bg-black/30 backdrop-blur-[2px]"
+        className="backdrop-in absolute inset-0 bg-black/55"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
@@ -324,7 +324,7 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={labelledBy ?? autoId}
         className={cn(
-          'dialog-in glass relative flex max-h-[85vh] w-full flex-col overflow-hidden rounded-panel text-text-primary shadow-pop',
+          'dialog-in glass relative flex max-h-[85vh] w-full flex-col overflow-hidden rounded-panel border border-border-alpha-33 text-text-primary shadow-pop',
           className
         )}
         style={{ maxWidth }}
@@ -347,5 +347,5 @@ export function FieldLabel({ htmlFor, children }: { htmlFor?: string; children: 
 }
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-tertiary">{children}</div>;
+  return <div className="px-3 pb-1.5 text-[11px] font-medium tracking-normal text-text-tertiary">{children}</div>;
 }
