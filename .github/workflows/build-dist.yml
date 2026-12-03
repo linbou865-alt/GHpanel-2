@@ -30,7 +30,7 @@ jobs:
         run: |
           tar -czf ghpanel-wispbyte.tar.gz -C dist .
           (cd dist && zip -qr ../ghpanel-wispbyte.zip .)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ghpanel-wispbyte
           path: |
